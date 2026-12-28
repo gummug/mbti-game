@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 공개 검색에 제공할 페이지입니다. 개인 브라우저의 결과와 회차 비교는 제외합니다. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gummug.github.io/mbti-game/</loc></url>
+  <url><loc>https://gummug.github.io/mbti-game/sub/quiz.html</loc></url>
+  <url><loc>https://gummug.github.io/mbti-game/sub/references.html</loc></url>
+</urlset>

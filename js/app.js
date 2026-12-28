@@ -16,7 +16,7 @@
   function link(page, id) {
     const params = id ? "?id=" + encodeURIComponent(id) : "";
     if (localFile) return (isSub ? "../index.html" : "") + "#" + page + params;
-    return (page === "home" ? base + "index.html" : base + "sub/" + page + ".html") + params;
+    return (page === "home" ? base : base + "sub/" + page + ".html") + params;
   }
   function external(url) {
     try {
@@ -34,7 +34,8 @@
   const empty = (heading,body) => '<section class="panel empty"><h2>'+heading+'</h2><p>'+body+'</p>'+button("quiz","검사하기")+'</section>';
 
   function frame(page) {
-    document.title = menus[page] + " | 플레이 나침반";
+    // Public page titles live in each HTML head. The local file updates its title as menus change.
+    if (localFile) document.title = menus[page] + " | 플레이 나침반";
     document.querySelector("#site-header").innerHTML =
       '<div class="wrap header-inner"><a class="brand" href="'+link("home")+'"><span class="brand-mark" aria-hidden="true"><i></i></span>플레이 나침반</a>'+
       '<nav aria-label="주 메뉴">'+Object.entries(menus).map(([name,label]) =>
