@@ -58,8 +58,8 @@
 
 홈 화면의 **공유 링크 복사**는 새 미리보기 카드에 맞춘 [공유용 주소](https://gummug.github.io/mbti-game/?preview=3)를 복사합니다. 검색 기준 주소는 기본 공개 주소입니다.
 
-공유 이미지는 `img/social-preview-v3.jpg`(1200 × 630)입니다. 도메인이나 저장소 이름을 변경할 때는 각 HTML의 `canonical`, `og:url`, `og:image`와 `sitemap.xml`의 주소를 함께 바꿔 주세요.
+공유 이미지는 `img/social-preview-compass.jpg`(1734 × 907)입니다. 도메인이나 저장소 이름을 변경할 때는 각 HTML의 `canonical`, `og:url`, `og:image`와 `sitemap.xml`의 주소를 함께 바꿔 주세요.
 
-기존에 공유한 카드가 참조하는 `img/social-preview.jpg`에도 같은 이미지를 제공합니다. 이미지를 갱신할 때 이 파일도 함께 바꿔 주세요.
+첨부한 나침반 그림에 문구나 자르기를 적용하지 않고 공유 이미지로 사용합니다. 이전에 공유한 카드가 참조하는 `img/social-preview.jpg`와 `img/social-preview-v3.jpg`에도 같은 이미지를 제공합니다.
 
 이미 공유한 주소에서 예전 미리보기가 보이면 앱에 저장된 미리보기를 초기화할 수 있습니다. [카카오 Open Graph 캐시 초기화](https://developers.kakao.com/tool/clear/og)
