@@ -9,8 +9,8 @@
   const base = isSub ? "../" : "./";
   const localFile = location.protocol === "file:";
   const menus = {home:"홈",quiz:"검사하기",result:"내 결과",compare:"회차 비교",references:"참고문헌"};
-  // Slack에서 현재 대표 이미지가 표시된 공유 주소의 버전입니다.
-  const sharePreviewVersion = "2";
+  // 공유 미리보기 이미지를 교체할 때 함께 올리는 주소 버전입니다.
+  const sharePreviewVersion = "3";
   let lastRun = null;
 
   const escape = value => String(value ?? "").replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
