@@ -56,6 +56,8 @@
 
 현재 공개 주소는 [플레이 나침반](https://gummug.github.io/mbti-game/)입니다. 첫 화면과 서브 페이지 HTML 상단에 검색 제목, 설명, 기준 주소와 Open Graph 태그를 넣었습니다.
 
+홈 화면의 **공유 링크 복사**는 Slack에서 대표 이미지가 확인된 [공유용 주소](https://gummug.github.io/mbti-game/?preview=2)를 복사합니다. 검색 기준 주소는 기본 공개 주소입니다.
+
 공유 이미지는 `img/social-preview.jpg`(1200 × 630)입니다. 도메인이나 저장소 이름을 변경할 때는 각 HTML의 `canonical`, `og:url`, `og:image`와 `sitemap.xml`의 주소를 함께 바꿔 주세요.
 
 이미 공유한 주소에서 예전 미리보기가 보이면 앱에 저장된 미리보기를 초기화할 수 있습니다. [카카오 Open Graph 캐시 초기화](https://developers.kakao.com/tool/clear/og)

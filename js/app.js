@@ -9,6 +9,8 @@
   const base = isSub ? "../" : "./";
   const localFile = location.protocol === "file:";
   const menus = {home:"홈",quiz:"검사하기",result:"내 결과",compare:"회차 비교",references:"참고문헌"};
+  // Slack에서 현재 대표 이미지가 표시된 공유 주소의 버전입니다.
+  const sharePreviewVersion = "2";
   let lastRun = null;
 
   const escape = value => String(value ?? "").replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
@@ -44,6 +46,31 @@
     document.querySelector("#site-footer").innerHTML = '<div class="wrap footer-inner"><span>플레이 나침반</span><p>상담 대화를 여는 성향·게임 취향 탐색</p></div>';
   }
 
+  function bindShareLink() {
+    const copy = document.querySelector("#copy-share-link");
+    if (!copy) return;
+    const status = document.querySelector("#share-status");
+    const manual = document.querySelector("#share-manual");
+    // 주소가 바뀌면 홈 HTML의 canonical을 수정합니다.
+    const shareUrl = new URL(document.querySelector('link[rel="canonical"]')?.href || location.href);
+    shareUrl.searchParams.set("preview",sharePreviewVersion);
+    shareUrl.hash = "";
+    copy.addEventListener("click",async() => {
+      try {
+        await navigator.clipboard.writeText(shareUrl.href);
+        manual.hidden = true;
+        status.textContent = "공유 링크를 복사했어요.";
+      } catch {
+        const field = manual.querySelector("input");
+        field.value = shareUrl.href;
+        manual.hidden = false;
+        status.textContent = "주소를 선택했어요. 직접 복사해 주세요.";
+        field.focus();
+        field.select();
+      }
+    });
+  }
+
   function home() {
     const state = G.read();
     return '<section class="hero"><div class="hero-copy"><p class="eyebrow">직업 상담 · 과정 교육</p>'+
@@ -51,7 +78,11 @@
       '<p class="hero-lede">MBTI의 네 가지 선호를 살펴보고, 게임에서 좋아하는 순간을 골라 보세요. 답변에 맞는 장르와 게임을 추천하고 상담에서 나눌 질문도 알려 드려요.</p>'+
       '<div class="actions">'+button("quiz",state.draft?"이어서 검사하기":"검사 시작하기")+
       button(state.runs.length?"result":"compare",state.runs.length?"최근 결과 보기":"회차 비교","secondary")+
-      '</div><p class="hero-meta"><span>30문항</span><span>약 5분</span><span>이 브라우저에 저장</span></p></div>'+
+      (!localFile?'<button class="button secondary" id="copy-share-link" type="button">공유 링크 복사</button>':'')+
+      '</div>'+
+      (!localFile?'<p class="share-status" id="share-status" role="status"></p>'+
+      '<div class="share-manual" id="share-manual" hidden><label for="share-address">공유 주소</label><input id="share-address" type="url" readonly></div>':'')+
+      '<p class="hero-meta"><span>30문항</span><span>약 5분</span><span>이 브라우저에 저장</span></p></div>'+
       '<figure class="hero-image"><img width="1536" height="1024" src="'+base+'img/board.jpg" alt="나무와 다리, 주사위가 놓인 초록빛 보드게임 지도"></figure></section>'+
       '<section class="how"><h2>검사에서 결과까지</h2><div class="how-grid">'+[
         ["01","성향 살펴보기","일상에서 어떤 쪽이 더 편한지 24문항에 답해요."],
@@ -276,7 +307,10 @@
     frame(page);
     if (page==="quiz") quiz();
     else if (page==="compare") compare();
-    else app.innerHTML = page==="result" ? result(params.get("id")) : page==="references" ? references() : home();
+    else {
+      app.innerHTML = page==="result" ? result(params.get("id")) : page==="references" ? references() : home();
+      if (page==="home") bindShareLink();
+    }
     if (focus) {
       scrollTo(0,0);
       app.querySelector(page==="quiz"?"legend":"h1")?.focus({preventScroll:true});

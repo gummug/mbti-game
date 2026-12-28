@@ -60,6 +60,10 @@ nav a:hover,nav a[aria-current=page]{background:var(--green-light);color:var(--g
 .hero-copy h1{margin:.9rem 0 1rem}
 .hero-lede{color:var(--muted);max-width:30rem}
 .hero .actions{margin-top:1.5rem}
+.share-status{font-size:.83rem;color:var(--green)}
+.share-status:not(:empty){margin-top:.55rem}
+.share-manual{margin-top:.46rem;color:var(--muted);font-size:.83rem}
+.share-manual input{display:block;width:100%;min-height:44px;border:1px solid #a7bcb8;border-radius:8px;padding:.45rem .6rem;margin-top:.25rem;color:var(--ink)}
 .hero-meta{font-size:.78rem;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem;color:var(--muted);margin-top:1.2rem}
 .hero-meta span+span::before{content:"·";margin-right:.7rem}
 .hero-image{background:var(--green-dark)}
